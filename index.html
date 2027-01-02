@@ -1,0 +1,2984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="EnglishWord 小红书图文发稿工作台：iPhone Safari 一键无损存相册、滑屏大图预览、文案与话题一键复制。" />
+  <title>EnglishWord · 发稿存图工作台</title>
+  <style>
+:root {
+  color-scheme: light dark;
+
+  --bg-light: #faf8f4;
+  --bg-dark: #141210;
+  --surface-light: #ffffff;
+  --surface-dark: #1f1c19;
+  --surface-soft-light: #f4f0e8;
+  --surface-soft-dark: #282420;
+  --surface-glass-light: rgb(250 248 244 / 0.86);
+  --surface-glass-dark: rgb(20 18 16 / 0.86);
+
+  --text-light: #1c1917;
+  --text-dark: #f5f0ea;
+  --muted-light: #6b6258;
+  --muted-dark: #aba196;
+
+  --border-light: rgb(42 32 22 / 0.1);
+  --border-dark: rgb(255 245 232 / 0.11);
+  --border-strong-light: rgb(42 32 22 / 0.18);
+  --border-strong-dark: rgb(255 245 232 / 0.2);
+
+  --ink-btn-light: #1c1917;
+  --ink-btn-dark: #f5f0ea;
+  --ink-btn-fg-light: #ffffff;
+  --ink-btn-fg-dark: #181512;
+
+  --lulu-bg-light: #fff3d6;
+  --lulu-bg-dark: #332614;
+  --lulu-surface-light: #fff9eb;
+  --lulu-surface-dark: #282015;
+  --lulu-fg-light: #7c4a0a;
+  --lulu-fg-dark: #f8cf86;
+  --lulu-border-light: #f2cf88;
+  --lulu-border-dark: #634921;
+  --lulu-accent-light: #d97706;
+  --lulu-accent-dark: #f5b450;
+
+  --lumei-bg-light: #fdecef;
+  --lumei-bg-dark: #321d23;
+  --lumei-surface-light: #fff6f8;
+  --lumei-surface-dark: #28191e;
+  --lumei-fg-light: #8e3449;
+  --lumei-fg-dark: #f6b3c2;
+  --lumei-border-light: #f3bcc7;
+  --lumei-border-dark: #683644;
+  --lumei-accent-light: #c84b65;
+  --lumei-accent-dark: #ec8299;
+
+  --quote-bg-light: #f3efe6;
+  --quote-bg-dark: #2c2820;
+  --quote-surface-light: #faf8f3;
+  --quote-surface-dark: #24211b;
+  --quote-fg-light: #5c4d35;
+  --quote-fg-dark: #dfd1b8;
+  --quote-border-light: #ded5c3;
+  --quote-border-dark: #584e3d;
+  --quote-accent-light: #9a7b4f;
+  --quote-accent-dark: #d1b280;
+
+  --ok-bg-light: #e8f7f1;
+  --ok-bg-dark: #142c24;
+  --ok-fg-light: #0d6b53;
+  --ok-fg-dark: #5ee3b7;
+  --ok-border-light: #a7e4cf;
+  --ok-border-dark: #225444;
+
+  --warn-bg-light: #fff4e0;
+  --warn-bg-dark: #342513;
+  --warn-fg-light: #8a4b08;
+  --warn-fg-dark: #fbca7a;
+
+  --shadow-card-light: 0 1px 2px rgb(34 24 14 / 0.04), 0 10px 26px -12px rgb(34 24 14 / 0.1);
+  --shadow-card-dark: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 30px -14px rgb(0 0 0 / 0.55);
+  --shadow-thumb-light: 0 2px 8px rgb(34 24 14 / 0.08);
+  --shadow-thumb-dark: 0 3px 10px rgb(0 0 0 / 0.45);
+
+  --bg: var(--bg-light);
+  --surface: var(--surface-light);
+  --surface-soft: var(--surface-soft-light);
+  --surface-glass: var(--surface-glass-light);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--border-light);
+  --border-strong: var(--border-strong-light);
+  --ink-btn: var(--ink-btn-light);
+  --ink-btn-fg: var(--ink-btn-fg-light);
+  --lulu-bg: var(--lulu-bg-light);
+  --lulu-surface: var(--lulu-surface-light);
+  --lulu-fg: var(--lulu-fg-light);
+  --lulu-border: var(--lulu-border-light);
+  --lulu-accent: var(--lulu-accent-light);
+  --lumei-bg: var(--lumei-bg-light);
+  --lumei-surface: var(--lumei-surface-light);
+  --lumei-fg: var(--lumei-fg-light);
+  --lumei-border: var(--lumei-border-light);
+  --lumei-accent: var(--lumei-accent-light);
+  --quote-bg: var(--quote-bg-light);
+  --quote-surface: var(--quote-surface-light);
+  --quote-fg: var(--quote-fg-light);
+  --quote-border: var(--quote-border-light);
+  --quote-accent: var(--quote-accent-light);
+  --ok-bg: var(--ok-bg-light);
+  --ok-fg: var(--ok-fg-light);
+  --ok-border: var(--ok-border-light);
+  --warn-bg: var(--warn-bg-light);
+  --warn-fg: var(--warn-fg-light);
+  --shadow-card: var(--shadow-card-light);
+  --shadow-thumb: var(--shadow-thumb-light);
+
+  --focus-ring: var(--lulu-accent);
+  --target-size: 36px;
+  --radius-xl: 22px;
+  --radius-lg: 15px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: var(--bg-dark);
+    --surface: var(--surface-dark);
+    --surface-soft: var(--surface-soft-dark);
+    --surface-glass: var(--surface-glass-dark);
+    --text: var(--text-dark);
+    --muted: var(--muted-dark);
+    --border: var(--border-dark);
+    --border-strong: var(--border-strong-dark);
+    --ink-btn: var(--ink-btn-dark);
+    --ink-btn-fg: var(--ink-btn-fg-dark);
+    --lulu-bg: var(--lulu-bg-dark);
+    --lulu-surface: var(--lulu-surface-dark);
+    --lulu-fg: var(--lulu-fg-dark);
+    --lulu-border: var(--lulu-border-dark);
+    --lulu-accent: var(--lulu-accent-dark);
+    --lumei-bg: var(--lumei-bg-dark);
+    --lumei-surface: var(--lumei-surface-dark);
+    --lumei-fg: var(--lumei-fg-dark);
+    --lumei-border: var(--lumei-border-dark);
+    --lumei-accent: var(--lumei-accent-dark);
+    --quote-bg: var(--quote-bg-dark);
+    --quote-surface: var(--quote-surface-dark);
+    --quote-fg: var(--quote-fg-dark);
+    --quote-border: var(--quote-border-dark);
+    --quote-accent: var(--quote-accent-dark);
+    --ok-bg: var(--ok-bg-dark);
+    --ok-fg: var(--ok-fg-dark);
+    --ok-border: var(--ok-border-dark);
+    --warn-bg: var(--warn-bg-dark);
+    --warn-fg: var(--warn-fg-dark);
+    --shadow-card: var(--shadow-card-dark);
+    --shadow-thumb: var(--shadow-thumb-dark);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--bg-dark);
+  --surface: var(--surface-dark);
+  --surface-soft: var(--surface-soft-dark);
+  --surface-glass: var(--surface-glass-dark);
+  --text: var(--text-dark);
+  --muted: var(--muted-dark);
+  --border: var(--border-dark);
+  --border-strong: var(--border-strong-dark);
+  --ink-btn: var(--ink-btn-dark);
+  --ink-btn-fg: var(--ink-btn-fg-dark);
+  --lulu-bg: var(--lulu-bg-dark);
+  --lulu-surface: var(--lulu-surface-dark);
+  --lulu-fg: var(--lulu-fg-dark);
+  --lulu-border: var(--lulu-border-dark);
+  --lulu-accent: var(--lulu-accent-dark);
+  --lumei-bg: var(--lumei-bg-dark);
+  --lumei-surface: var(--lumei-surface-dark);
+  --lumei-fg: var(--lumei-fg-dark);
+  --lumei-border: var(--lumei-border-dark);
+  --lumei-accent: var(--lumei-accent-dark);
+  --quote-bg: var(--quote-bg-dark);
+  --quote-surface: var(--quote-surface-dark);
+  --quote-fg: var(--quote-fg-dark);
+  --quote-border: var(--quote-border-dark);
+  --quote-accent: var(--quote-accent-dark);
+  --ok-bg: var(--ok-bg-dark);
+  --ok-fg: var(--ok-fg-dark);
+  --ok-border: var(--ok-border-dark);
+  --warn-bg: var(--warn-bg-dark);
+  --warn-fg: var(--warn-fg-dark);
+  --shadow-card: var(--shadow-card-dark);
+  --shadow-thumb: var(--shadow-thumb-dark);
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg: light-dark(var(--bg-light), var(--bg-dark));
+    --surface: light-dark(var(--surface-light), var(--surface-dark));
+    --surface-soft: light-dark(var(--surface-soft-light), var(--surface-soft-dark));
+    --surface-glass: light-dark(var(--surface-glass-light), var(--surface-glass-dark));
+    --text: light-dark(var(--text-light), var(--text-dark));
+    --muted: light-dark(var(--muted-light), var(--muted-dark));
+    --border: light-dark(var(--border-light), var(--border-dark));
+    --border-strong: light-dark(var(--border-strong-light), var(--border-strong-dark));
+    --ink-btn: light-dark(var(--ink-btn-light), var(--ink-btn-dark));
+    --ink-btn-fg: light-dark(var(--ink-btn-fg-light), var(--ink-btn-fg-dark));
+    --lulu-bg: light-dark(var(--lulu-bg-light), var(--lulu-bg-dark));
+    --lulu-surface: light-dark(var(--lulu-surface-light), var(--lulu-surface-dark));
+    --lulu-fg: light-dark(var(--lulu-fg-light), var(--lulu-fg-dark));
+    --lulu-border: light-dark(var(--lulu-border-light), var(--lulu-border-dark));
+    --lulu-accent: light-dark(var(--lulu-accent-light), var(--lulu-accent-dark));
+    --lumei-bg: light-dark(var(--lumei-bg-light), var(--lumei-bg-dark));
+    --lumei-surface: light-dark(var(--lumei-surface-light), var(--lumei-surface-dark));
+    --lumei-fg: light-dark(var(--lumei-fg-light), var(--lumei-fg-dark));
+    --lumei-border: light-dark(var(--lumei-border-light), var(--lumei-border-dark));
+    --lumei-accent: light-dark(var(--lumei-accent-light), var(--lumei-accent-dark));
+    --quote-bg: light-dark(var(--quote-bg-light), var(--quote-bg-dark));
+    --quote-surface: light-dark(var(--quote-surface-light), var(--quote-surface-dark));
+    --quote-fg: light-dark(var(--quote-fg-light), var(--quote-fg-dark));
+    --quote-border: light-dark(var(--quote-border-light), var(--quote-border-dark));
+    --quote-accent: light-dark(var(--quote-accent-light), var(--quote-accent-dark));
+    --ok-bg: light-dark(var(--ok-bg-light), var(--ok-bg-dark));
+    --ok-fg: light-dark(var(--ok-fg-light), var(--ok-fg-dark));
+    --ok-border: light-dark(var(--ok-border-light), var(--ok-border-dark));
+    --warn-bg: light-dark(var(--warn-bg-light), var(--warn-bg-dark));
+    --warn-fg: light-dark(var(--warn-fg-light), var(--warn-fg-dark));
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-padding-top: calc(4.75rem + env(safe-area-inset-top, 0px));
+  scroll-padding-bottom: calc(4rem + env(safe-area-inset-bottom, 0px));
+  accent-color: var(--lulu-accent);
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+button, input {
+  font: inherit;
+  color: inherit;
+}
+
+:where(button, input, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  inline-size: 1px !important;
+  block-size: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 0px));
+  left: 12px;
+  z-index: 300;
+  background: var(--ink-btn);
+  color: var(--ink-btn-fg);
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.icon {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hide-xs {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .hide-xs {
+    display: inline;
+  }
+}
+
+/* Sticky Topbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.topbar-inner {
+  max-inline-size: 1020px;
+  margin: 0 auto;
+  padding: 9px max(14px, env(safe-area-inset-right, 0px)) 9px max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-inline-size: 0;
+}
+
+.brand-mark {
+  inline-size: 32px;
+  block-size: 32px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-thumb);
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-mark .dot {
+  position: absolute;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+}
+
+.brand-mark .dot-lulu {
+  background: var(--lulu-accent);
+  transform: translate(-5px, -4px);
+}
+
+.brand-mark .dot-lumei {
+  background: var(--lumei-accent);
+  transform: translate(5px, -3px);
+  opacity: 0.92;
+}
+
+.brand-mark .dot-quote {
+  background: var(--quote-accent);
+  transform: translate(0px, 5px);
+  opacity: 0.95;
+}
+
+.brand-text {
+  min-inline-size: 0;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+@media (min-width: 520px) {
+  .brand-text h1 {
+    font-size: 16.5px;
+  }
+}
+
+.brand-sub {
+  margin: 1px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 34px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.status-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 999px;
+  background: var(--lulu-accent);
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .status-pill:not(.is-ready):not(.is-error) .status-dot {
+    animation: gentle-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes gentle-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.status-pill.is-ready {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-border);
+}
+
+.status-pill.is-ready .status-dot {
+  background: var(--ok-fg);
+}
+
+.status-pill.is-error {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border-color: var(--lulu-border);
+}
+
+.icon-btn {
+  inline-size: 36px;
+  block-size: 36px;
+  min-inline-size: 36px;
+  min-block-size: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease, border-color 150ms ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-soft);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+:root[data-resolved-theme="dark"] .icon-sun { display: block; }
+:root[data-resolved-theme="dark"] .icon-moon { display: none; }
+
+.preload-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 2px;
+  border: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.preload-bar::-webkit-progress-bar { background: transparent; }
+.preload-bar::-webkit-progress-value { background: var(--lulu-accent); transition: width 220ms ease; }
+.preload-bar::-moz-progress-bar { background: var(--lulu-accent); }
+.preload-bar.is-done { opacity: 0; }
+
+/* Main Container */
+.shell {
+  max-inline-size: 1020px;
+  margin: 0 auto;
+  padding: 12px max(14px, env(safe-area-inset-right, 0px)) calc(56px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .shell {
+    padding-top: 16px;
+    gap: 16px;
+  }
+}
+
+.webview-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  border: 1px solid var(--lulu-border);
+  border-radius: var(--radius-lg);
+  padding: 13px 15px;
+}
+
+.webview-alert[hidden] { display: none; }
+
+.webview-alert-icon {
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.webview-alert-body strong {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.webview-alert-body p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  text-wrap: pretty;
+}
+
+/* Workspace Controls Panel */
+.workspace-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .workspace-panel {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+}
+
+.panel-top {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guide-disclosure {
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  padding: 8px 12px;
+}
+
+.guide-disclosure > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  min-block-size: 26px;
+}
+
+.guide-disclosure > summary::-webkit-details-marker { display: none; }
+
+.guide-disclosure > summary::before {
+  content: "";
+  inline-size: 0.46em;
+  block-size: 0.46em;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+  margin-inline-end: 2px;
+  flex-shrink: 0;
+}
+
+.guide-disclosure[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-disclosure > summary::before,
+  .copy-drawer > summary::before {
+    transition: transform 200ms ease;
+  }
+}
+
+.guide-content {
+  padding-top: 9px;
+}
+
+.guide-steps {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.guide-steps strong {
+  color: var(--text);
+}
+
+.batch-bar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.batch-bar .btn-batch-all {
+  grid-column: 1 / -1;
+}
+
+.batch-bar .btn {
+  padding: 9px 10px;
+  font-size: 12.5px;
+}
+
+.batch-bar:empty { display: none; }
+
+@media (min-width: 640px) {
+  .batch-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .batch-bar .btn-batch-all {
+    grid-column: auto;
+  }
+
+  .batch-bar .btn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+}
+
+.filter-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-block: 2px;
+  max-inline-size: 100%;
+}
+
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-chip {
+  min-block-size: 36px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 120ms ease;
+}
+
+@media (min-width: 520px) {
+  .filter-chip {
+    padding: 7px 13px;
+    font-size: 12.5px;
+  }
+}
+
+.filter-chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.filter-chip:active {
+  transform: scale(0.97);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--ink-btn);
+  color: var(--ink-btn-fg);
+  border-color: var(--ink-btn);
+}
+
+.filter-chip .chip-dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+}
+
+.chip-dot-lulu { background: var(--lulu-accent); }
+.chip-dot-lumei { background: var(--lumei-accent); }
+.chip-dot-quote { background: var(--quote-accent); }
+
+.search-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  max-inline-size: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.search-wrap[hidden] { display: none; }
+
+@media (min-width: 720px) {
+  .search-wrap {
+    flex: 0 1 240px;
+  }
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-wrap input {
+  inline-size: 100%;
+  min-block-size: 38px;
+  padding: 7px 34px 7px 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  font-size: 13px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.search-wrap input:focus {
+  background: var(--surface);
+  border-color: var(--lulu-accent);
+  outline: none;
+}
+
+.search-wrap input:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.search-clear {
+  position: absolute;
+  right: 4px;
+  inline-size: 30px;
+  block-size: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.search-clear[hidden] { display: none; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  inline-size: 100%;
+  min-block-size: var(--target-size);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
+}
+
+.btn:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 3px 10px rgb(34 24 14 / 0.07);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-inline {
+  inline-size: auto;
+  padding-inline: 18px;
+}
+
+.btn-primary {
+  background: var(--ink-btn);
+  color: var(--ink-btn-fg);
+  border-color: var(--ink-btn);
+}
+
+.btn-primary:hover {
+  opacity: 0.93;
+  border-color: var(--ink-btn);
+}
+
+.btn-lulu {
+  background: var(--lulu-bg);
+  color: var(--lulu-fg);
+  border-color: var(--lulu-border);
+}
+
+.btn-lulu:hover {
+  border-color: var(--lulu-accent);
+}
+
+.btn-lumei {
+  background: var(--lumei-bg);
+  color: var(--lumei-fg);
+  border-color: var(--lumei-border);
+}
+
+.btn-lumei:hover {
+  border-color: var(--lumei-accent);
+}
+
+.btn-quote {
+  background: var(--quote-bg);
+  color: var(--quote-fg);
+  border-color: var(--quote-border);
+}
+
+@media (hover: hover) {
+  .btn-quote:hover {
+    border-color: var(--quote-accent);
+  }
+}
+
+.btn-subtle {
+  background: var(--surface-soft);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-subtle:hover {
+  background: var(--surface);
+}
+
+.btn-copy {
+  min-block-size: var(--target-size);
+  padding: 8px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+.btn-copy:hover {
+  background: var(--surface);
+  border-color: var(--border-strong);
+}
+
+.btn-copy.is-done {
+  border-color: var(--ok-border);
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.btn-copy.is-copied {
+  background: var(--ok-fg);
+  color: #ffffff;
+  border-color: var(--ok-fg);
+}
+
+.btn-save.is-saved {
+  border-color: var(--ok-border);
+}
+
+/* Cards Grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+.pack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 15px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-inline-size: 0;
+  transition: opacity 220ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.pack-card[data-mode="en_card"] {
+  background-image: linear-gradient(180deg, var(--lulu-surface) 0%, var(--surface) 92px);
+}
+
+.pack-card[data-mode="zh_quiz"] {
+  background-image: linear-gradient(180deg, var(--lumei-surface) 0%, var(--surface) 92px);
+}
+
+.pack-card[data-mode="en_quote"] {
+  background-image: linear-gradient(180deg, var(--quote-surface) 0%, var(--surface) 92px);
+}
+
+.pack-card.is-published {
+  opacity: 0.72;
+}
+
+.pack-card.is-published:hover,
+.pack-card.is-published:focus-within {
+  opacity: 1;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-inline-size: 0;
+}
+
+.mode-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mode-badge-lulu {
+  background: var(--lulu-bg);
+  color: var(--lulu-fg);
+  border: 1px solid var(--lulu-border);
+}
+
+.mode-badge-lumei {
+  background: var(--lumei-bg);
+  color: var(--lumei-fg);
+  border: 1px solid var(--lumei-border);
+}
+
+.mode-badge-quote {
+  background: var(--quote-bg);
+  color: var(--quote-fg);
+  border: 1px solid var(--quote-border);
+}
+
+.order-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.title-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  width: fit-content;
+  max-inline-size: 100%;
+}
+
+.title-seg-btn {
+  min-block-size: 26px;
+  padding: 2px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.title-seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgb(24 20 14 / 0.1);
+}
+
+.collection-tag {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.pub-toggle {
+  min-block-size: 30px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.pub-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.pub-toggle[aria-pressed="true"] {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-border);
+}
+
+.card-headline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-keyword {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+
+.card-title-text {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* Thumbnail Scroller */
+.thumbs-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 2px 6px;
+  scrollbar-width: thin;
+}
+
+.thumb-btn {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  position: relative;
+  inline-size: 98px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--shadow-thumb);
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+@media (min-width: 760px) {
+  .thumb-btn {
+    inline-size: 82px;
+  }
+}
+
+@media (min-width: 980px) {
+  .thumb-btn {
+    inline-size: 83px;
+  }
+}
+
+.thumb-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 18px -6px rgb(34 24 14 / 0.2);
+}
+
+.thumb-btn:active {
+  transform: scale(0.97);
+}
+
+.thumb-btn img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+  background: #ffffff;
+}
+
+.thumb-idx {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(24 20 17 / 0.72);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  backdrop-filter: blur(4px);
+}
+
+.thumb-idx-cover {
+  background: rgb(180 83 9 / 0.85);
+}
+
+.pack-card[data-mode="zh_quiz"] .thumb-idx-cover {
+  background: rgb(159 42 74 / 0.85);
+}
+
+.pack-card[data-mode="en_quote"] .thumb-idx-cover {
+  background: rgb(120 94 56 / 0.86);
+}
+
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.copy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+/* Copy Drawer Disclosure */
+.copy-drawer {
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.copy-drawer > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  min-block-size: 32px;
+}
+
+.copy-drawer > summary::-webkit-details-marker { display: none; }
+
+.copy-drawer > summary:hover {
+  color: var(--text);
+}
+
+.copy-drawer > summary::before {
+  content: "";
+  inline-size: 0.44em;
+  block-size: 0.44em;
+  border-right: 1.8px solid currentColor;
+  border-bottom: 1.8px solid currentColor;
+  transform: rotate(-45deg);
+  flex-shrink: 0;
+}
+
+.copy-drawer[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+.drawer-meta {
+  margin-inline-start: auto;
+  font-size: 11.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    transition-property: block-size, content-visibility, display;
+    transition-duration: 240ms;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+.drawer-body {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.drawer-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.mini-link-btn {
+  border: 0;
+  background: transparent;
+  color: var(--lulu-fg);
+  font-size: 12px;
+  font-weight: 650;
+  padding: 2px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-link-btn:hover {
+  background: var(--lulu-bg);
+}
+
+.copy-preview-box {
+  margin: 0;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  max-block-size: 190px;
+  overflow-y: auto;
+  user-select: text;
+  color: var(--text);
+}
+
+.topic-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topic-chip {
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 100ms ease;
+}
+
+.topic-chip:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.topic-chip:active {
+  transform: scale(0.96);
+}
+
+.topic-chip.is-used {
+  background: var(--ok-bg);
+  color: var(--ok-fg);
+  border-color: var(--ok-border);
+}
+
+.meta-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.meta-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+/* Empty & Footer */
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-state[hidden] { display: none; }
+
+.empty-title {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.empty-desc {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Native Modal Lightbox Dialog */
+dialog.lightbox {
+  padding: 0;
+  margin: auto;
+  border: 0;
+  inline-size: 100vw;
+  max-inline-size: 100vw;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  background: transparent;
+  color: #f8f5f0;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox {
+    transform: scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.lightbox {
+    transition-duration: 100ms;
+  }
+}
+
+dialog.lightbox:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.lightbox::backdrop {
+  background: rgb(14 12 10 / 0);
+  backdrop-filter: blur(0px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.lightbox[open] {
+  display: flex;
+}
+
+dialog.lightbox[open]:where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.lightbox[open]:where(:not([data-closing])) {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.lightbox[open]:where(:not([data-closing])) {
+    transform: scale(1);
+  }
+
+  @starting-style {
+    dialog.lightbox[open]:where(:not([data-closing])) {
+      transform: scale(0.97);
+    }
+  }
+}
+
+dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
+  background: rgb(14 12 10 / 0.88);
+  backdrop-filter: blur(12px);
+}
+
+@starting-style {
+  dialog.lightbox[open]:where(:not([data-closing]))::backdrop {
+    background: rgb(14 12 10 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+.lb-shell {
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.lb-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: max(12px, env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) 12px max(14px, env(safe-area-inset-left, 0px));
+  background: rgb(22 19 17 / 0.88);
+  border-bottom: 1px solid rgb(255 255 255 / 0.1);
+}
+
+.lb-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.lb-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.lb-head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lb-counter {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #d6cec4;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-close-btn {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.16);
+  color: #ffffff;
+}
+
+.lb-close-btn:hover {
+  background: rgb(255 255 255 / 0.22);
+  border-color: rgb(255 255 255 / 0.3);
+}
+
+.lb-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  display: flex;
+  align-items: center;
+}
+
+.lb-track {
+  inline-size: 100%;
+  block-size: 100%;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  align-items: center;
+}
+
+.lb-track::-webkit-scrollbar { display: none; }
+
+.lb-slide {
+  flex: 0 0 100%;
+  inline-size: 100%;
+  block-size: 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+}
+
+.lb-slide img {
+  max-inline-size: min(92vw, 520px);
+  max-block-size: 100%;
+  inline-size: auto;
+  block-size: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 46px rgb(0 0 0 / 0.52);
+}
+
+.lb-nav {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.2);
+  background: rgb(22 19 17 / 0.72);
+  color: #ffffff;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.lb-nav:hover { background: rgb(42 36 32 / 0.9); }
+.lb-nav[disabled] { opacity: 0.25; cursor: default; }
+.lb-nav-prev { left: 16px; }
+.lb-nav-next { right: 16px; }
+
+@media (min-width: 720px) {
+  .lb-nav { display: inline-flex; }
+}
+
+.lb-dock {
+  background: rgb(22 19 17 / 0.92);
+  border-top: 1px solid rgb(255 255 255 / 0.1);
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) max(12px, env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.lb-status {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgb(16 185 129 / 0.22);
+  border: 1px solid rgb(52 211 153 / 0.4);
+  color: #a7f3d0;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.lb-status[hidden] { display: none; }
+
+.lb-filmstrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  overflow-x: auto;
+  max-inline-size: 100%;
+  padding-block: 2px;
+}
+
+.lb-film-btn {
+  flex: 0 0 auto;
+  inline-size: 42px;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  background: #ffffff;
+  opacity: 0.52;
+  cursor: pointer;
+  transition: opacity 150ms ease, border-color 150ms ease, transform 150ms ease;
+}
+
+.lb-film-btn.is-active {
+  opacity: 1;
+  border-color: #fbbf24;
+  transform: scale(1.06);
+}
+
+.lb-film-btn img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lb-actions {
+  inline-size: 100%;
+  max-inline-size: 480px;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 8px;
+}
+
+.lb-dock .btn-subtle {
+  background: rgb(255 255 255 / 0.12);
+  border-color: rgb(255 255 255 / 0.16);
+  color: #ffffff;
+}
+
+.lb-dock .btn-primary {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #181512;
+}
+
+.lb-copy-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 10px;
+}
+
+.lb-mini-btn {
+  min-block-size: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.16);
+  background: rgb(255 255 255 / 0.08);
+  color: #f3ede5;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lb-mini-btn:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+
+.lb-hint {
+  font-size: 11.5px;
+  color: #a89f95;
+}
+
+/* Popover Toast */
+.toast-pop {
+  position: fixed;
+  inset: auto 16px calc(20px + env(safe-area-inset-bottom, 0px)) 16px;
+  margin-inline: auto;
+  inline-size: fit-content;
+  max-inline-size: min(calc(100vw - 32px), 440px);
+  padding: 9px 10px 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(28 24 21 / 0.94);
+  color: #faf7f2;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.28);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 200ms;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+.toast-pop:is(:popover-open, .is-open) {
+  display: inline-flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@starting-style {
+  .toast-pop:is(:popover-open, .is-open) {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.toast-msg {
+  line-height: 1.35;
+}
+
+.toast-close {
+  inline-size: 28px;
+  block-size: 28px;
+  min-inline-size: 28px;
+  min-block-size: 28px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: #faf7f2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  background: rgb(255 255 255 / 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-pop {
+    transform: none;
+    transition-duration: 90ms;
+  }
+  .toast-pop:is(:popover-open, .is-open) {
+    transform: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">跳至待发笔记列表</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="dot dot-lulu"></span>
+          <span class="dot dot-lumei"></span>
+          <span class="dot dot-quote"></span>
+        </div>
+        <div class="brand-text">
+          <h1>EnglishWord 发稿台</h1>
+          <p class="brand-sub"><span class="hide-xs">1080×1440 无损 PNG · </span><span id="header-summary">10 套 28 张</span></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="preload-pill" class="status-pill" aria-live="off">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="preload-label">加载 0/28</span>
+        </button>
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换浅色或深色外观">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+    <progress id="preload-bar" class="preload-bar" value="0" max="28" aria-label="原图预加载进度"></progress>
+  </header>
+
+  <main id="main-content" class="shell" tabindex="-1">
+    <aside id="webview-alert" class="webview-alert" hidden>
+      <div class="webview-alert-icon" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/></svg>
+      </div>
+      <div class="webview-alert-body">
+        <strong>当前在 App 内置浏览器打开，无法直接唤起相册</strong>
+        <p>请轻点右上角「···」选择<strong>「在 Safari 中打开」</strong>，即可一键将无损套图直存 iPhone 相册。</p>
+      </div>
+    </aside>
+
+    <section class="workspace-panel" aria-label="快捷操作与筛选">
+      <div class="panel-top">
+        <details class="guide-disclosure">
+          <summary>iPhone Safari 极速发帖步骤（点击展开）</summary>
+          <div class="guide-content">
+            <ol class="guide-steps">
+              <li><strong>一键存套图</strong>：在 Safari 点卡片内的「一键存本套到相册」，系统弹窗点<strong>「存储 N 张图像」</strong>即全部无损进相册（单套 2–5 张最稳）。</li>
+              <li><strong>粘贴文案</strong>：依次点「标题 / 正文 / 话题」，按钮会保留完成标记，切回页面一眼知道粘贴到哪一步。</li>
+              <li><strong>点选蓝字话题</strong>：展开卡片底部「文案与逐个话题」，轻点单个话题芯片逐个复制，发完可右上角标为「已发布」。</li>
+            </ol>
+          </div>
+        </details>
+
+        <div id="batch-bar" class="batch-bar" aria-label="批量保存套图"></div>
+      </div>
+
+      <div class="controls-bar">
+        <div id="filter-tabs" class="filter-tabs" role="group" aria-label="按类型与发布状态筛选"></div>
+        <search id="search-wrap" class="search-wrap" hidden>
+          <label for="pack-search" class="visually-hidden">搜索单词、词义或话题</label>
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="pack-search" type="search" inputmode="search" placeholder="搜索单词、词义或话题…" autocomplete="off" />
+          <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索" hidden>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </search>
+      </div>
+    </section>
+
+    <section aria-label="待发笔记套图">
+      <div id="cards-grid" class="cards-grid"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">当前筛选条件下没有笔记</p>
+        <p class="empty-desc">试试切换筛选标签，或清空搜索关键词。</p>
+        <button type="button" id="reset-filters" class="btn btn-subtle btn-inline">查看全部笔记</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>EnglishWord 纯图文发稿工作台 · 所有已发勾选与偏好仅缓存在本机浏览器</p>
+  </footer>
+
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="lb-shell">
+      <div class="lb-head">
+        <div class="lb-title-wrap">
+          <span id="lb-badge" class="mode-badge"></span>
+          <h1 id="lb-title" class="lb-title"></h1>
+        </div>
+        <div class="lb-head-right">
+          <span id="lb-counter" class="lb-counter" aria-live="polite">1 / 1</span>
+          <button type="button" id="lb-close" class="icon-btn lb-close-btn" aria-label="关闭大图预览" autofocus>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lb-stage-wrap">
+        <button type="button" id="lb-prev" class="lb-nav lb-nav-prev" aria-label="上一张卡片">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div id="lb-track" class="lb-track" role="region" aria-label="卡片大图左右滑动预览" tabindex="0"></div>
+        <button type="button" id="lb-next" class="lb-nav lb-nav-next" aria-label="下一张卡片">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="lb-dock">
+        <div id="lb-status" class="lb-status" role="status" aria-live="polite" hidden></div>
+        <div id="lb-filmstrip" class="lb-filmstrip" aria-label="快速切换卡片页码"></div>
+        <div class="lb-actions">
+          <button type="button" id="lb-save-one" class="btn btn-subtle">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            <span id="lb-save-one-label">存当前张</span>
+          </button>
+          <button type="button" id="lb-save-set" class="btn btn-primary">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/><path d="m6.5 14.5 2.5-2.5 2.2 2.2 2.3-2.7 1.5 1.8"/></svg>
+            <span id="lb-save-set-label">一键存整套</span>
+          </button>
+        </div>
+        <div class="lb-copy-strip">
+          <button type="button" class="lb-mini-btn" data-lb-copy="title">复制标题</button>
+          <button type="button" class="lb-mini-btn" data-lb-copy="body">复制正文</button>
+          <button type="button" class="lb-mini-btn" data-lb-copy="topics">复制话题</button>
+          <span class="lb-hint">左右滑动翻页 · 长按图片也可存相册</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div role="region" aria-label="操作提示" class="toast-region">
+    <div id="toast-pop" class="toast-pop" popover="manual">
+      <span id="toast-msg" class="toast-msg"></span>
+      <button type="button" id="toast-close" class="toast-close" popovertarget="toast-pop" popovertargetaction="hide" aria-label="关闭提示">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    const PACKS = [{"id": "lulu_20270102_dedicate_86f50106", "name": "20270102_英文卡_dedicate", "mode": "en_card", "subtype": "deep_family", "mode_label": "噜噜 5P", "title": "只差一笔！dedicate 别看串", "alt_titles": ["dedicate 接 to do 吗", "四六级常考：dedicate 词族"], "cover_text": "dedicate", "collection": "每天一个易混词", "body": "刷完形和改错时，我自己好几次差点在 dedicate 后面直接跟动词原形。它不光容易跟 delicate 看串，接 to doing 也总爱漏掉 ing。顺手把 indicate、dictate 这几个形近词放一页对照，做题就不容易掉坑了。", "topics": ["英语学习", "背单词", "高考英语", "四级英语", "易混词", "单词记忆法"], "topics_str": "#英语学习 #背单词 #高考英语 #四级英语 #易混词 #单词记忆法", "self_comment": "我以前做阅读老把 dedicate 和 delicate 看串", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 5, "publish_order": 1, "images": [{"url": "images/lulu_20270102_dedicate_86f50106/01_4e37b6c0.png", "filename": "lulu_20270102_dedicate_86f50106_01.png"}, {"url": "images/lulu_20270102_dedicate_86f50106/02_7a212cdc.png", "filename": "lulu_20270102_dedicate_86f50106_02.png"}, {"url": "images/lulu_20270102_dedicate_86f50106/03_ecbad035.png", "filename": "lulu_20270102_dedicate_86f50106_03.png"}, {"url": "images/lulu_20270102_dedicate_86f50106/04_e35dbf57.png", "filename": "lulu_20270102_dedicate_86f50106_04.png"}, {"url": "images/lulu_20270102_dedicate_86f50106/05_a6ffd67d.png", "filename": "lulu_20270102_dedicate_86f50106_05.png"}]}, {"id": "lumei_20270102_a5e633ec", "name": "20270102_词汇测试_克制的", "mode": "zh_quiz", "subtype": "clean_rows", "mode_label": "噜妹 2P", "title": "「克制的」怎么夸？这 7 词有质感", "alt_titles": ["adj.克制的 英文你能想几个？", "除了 calm，「克制的」高级词"], "cover_text": "adj.克制的", "collection": "10秒词汇量挑战", "body": "夸一部电影、一身穿搭或者一段发言很“克制”，英文里有哪些比冷静更传神的词？翻到下一页测测能认出几个。", "topics": ["英语学习", "背单词", "测测你的词汇量", "词汇量", "高级英语表达", "英语写作"], "topics_str": "#英语学习 #背单词 #测测你的词汇量 #词汇量 #高级英语表达 #英语写作", "self_comment": "我第一反应只蹦出 calm，后面几个真得想一下", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 2, "images": [{"url": "images/lumei_20270102_a5e633ec/01_cb67d6dd.png", "filename": "lumei_20270102_a5e633ec_01.png"}, {"url": "images/lumei_20270102_a5e633ec/02_8733647c.png", "filename": "lumei_20270102_a5e633ec_02.png"}]}, {"id": "lulu_20270102_discrete_45a8c456", "name": "20270102_英文卡_discrete", "mode": "en_card", "subtype": "pk_arena", "mode_label": "噜噜 3P", "title": "总把 discrete 看成谨慎？", "alt_titles": ["字母 e 换位，discrete 变义", "考研常混：discrete 啥意思"], "cover_text": "discrete", "collection": "每天一个易混词", "body": "刷阅读碰到 discrete，我脑子里第一反应老跳出“谨慎”。其实它跟 discreet 读音完全一样，就差末尾那两个 e 的站位。一个被 t 隔开表示彼此独立，另一个挨在一起才是低调有分寸，你平时做题会看串吗？", "topics": ["英语学习", "背单词", "考研英语", "雅思", "易混词", "单词记忆法"], "topics_str": "#英语学习 #背单词 #考研英语 #雅思 #易混词 #单词记忆法", "self_comment": "这两个词读音一模一样，我全靠末尾那两个 e 分没分开来记", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 3, "publish_order": 3, "images": [{"url": "images/lulu_20270102_discrete_45a8c456/01_c9c591d0.png", "filename": "lulu_20270102_discrete_45a8c456_01.png"}, {"url": "images/lulu_20270102_discrete_45a8c456/02_860baf4f.png", "filename": "lulu_20270102_discrete_45a8c456_02.png"}, {"url": "images/lulu_20270102_discrete_45a8c456/03_93274854.png", "filename": "lulu_20270102_discrete_45a8c456_03.png"}]}, {"id": "lumei_20270102_bf9f51fa", "name": "20270102_词汇测试_永恒的", "mode": "zh_quiz", "subtype": "tier_pods", "mode_label": "噜妹 2P", "title": "考考反应：adj.永恒的 英文怎么说", "alt_titles": ["说「永恒的」别只会用副词，这 7 词", "测词汇库存：「永恒的」你认出哪几档"], "cover_text": "adj.永恒的", "collection": "10秒词汇量挑战", "body": "形容一段情谊或作品「永恒」，我第一反应老卡在那个副词上。其实纯形容词从基础到外刊差别挺大，你先蹦出哪两个？", "topics": ["英语学习", "背单词", "测测你的词汇量", "高考英语", "考研英语", "英语同义替换", "词汇量"], "topics_str": "#英语学习 #背单词 #测测你的词汇量 #高考英语 #考研英语 #英语同义替换 #词汇量", "self_comment": "我第一反应只蹦出 lasting 和 permanent，外刊那个 p 开头词我还真卡了一下", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 4, "images": [{"url": "images/lumei_20270102_bf9f51fa/01_f683417d.png", "filename": "lumei_20270102_bf9f51fa_01.png"}, {"url": "images/lumei_20270102_bf9f51fa/02_302808d4.png", "filename": "lumei_20270102_bf9f51fa_02.png"}]}, {"id": "lulu_20270102_eminent_0a56ab46", "name": "20270102_英文卡_eminent", "mode": "en_card", "subtype": "deep_family", "mode_label": "噜噜 5P", "title": "外刊形容大师很爱用：eminent", "alt_titles": ["别只会 famous：eminent", "eminent 别和迫在眉睫混了"], "cover_text": "eminent", "collection": "每天一个易混词", "body": "前两天看人物专访，作者形容一位老教授用了 eminent，一下子比 famous 有分量太多。最头疼的是它几个长相几乎一样的亲戚，imminent 是迫在眉睫，prominent 偏醒目突出。干脆做了一组卡片顺一遍，以后读外刊就不会卡壳了。", "topics": ["英语学习", "背单词", "六级英语", "外刊精读", "经济学人", "高级英语表达"], "topics_str": "#英语学习 #背单词 #六级英语 #外刊精读 #经济学人 #高级英语表达", "self_comment": "eminent 和 imminent 就差开头两个字母，刷外刊真看混过好几次", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 5, "publish_order": 5, "images": [{"url": "images/lulu_20270102_eminent_0a56ab46/01_f4e9a6d7.png", "filename": "lulu_20270102_eminent_0a56ab46_01.png"}, {"url": "images/lulu_20270102_eminent_0a56ab46/02_f5b96c2e.png", "filename": "lulu_20270102_eminent_0a56ab46_02.png"}, {"url": "images/lulu_20270102_eminent_0a56ab46/03_96c2737f.png", "filename": "lulu_20270102_eminent_0a56ab46_03.png"}, {"url": "images/lulu_20270102_eminent_0a56ab46/04_bf5d4d49.png", "filename": "lulu_20270102_eminent_0a56ab46_04.png"}, {"url": "images/lulu_20270102_eminent_0a56ab46/05_3d5ccd09.png", "filename": "lulu_20270102_eminent_0a56ab46_05.png"}]}, {"id": "lumei_20270102_bfeae365", "name": "20270102_词汇测试_虚伪的", "mode": "zh_quiz", "subtype": "tier_pods", "mode_label": "噜妹 2P", "title": "「虚伪的」英文你能想到第几档", "alt_titles": ["形容人「虚伪的」，这 7 词太准了", "adj.虚伪的 英文你会哪几个？"], "cover_text": "adj.虚伪的", "collection": "10秒词汇量挑战", "body": "形容一个人表面客气、私下两副面孔，除了最基础那两个词，英文里还有好几个特别精准的形容词，往后翻看看你能想到第几档？", "topics": ["英语学习", "背单词", "测测你的词汇量", "高级英语表达", "英语口语", "英文原版阅读"], "topics_str": "#英语学习 #背单词 #测测你的词汇量 #高级英语表达 #英语口语 #英文原版阅读", "self_comment": "平时聊天脱口而出就前两个，外刊那档真的越看越精准", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 6, "images": [{"url": "images/lumei_20270102_bfeae365/01_5806a6ec.png", "filename": "lumei_20270102_bfeae365_01.png"}, {"url": "images/lumei_20270102_bfeae365/02_ae3db1b3.png", "filename": "lumei_20270102_bfeae365_02.png"}]}, {"id": "lulu_20270102_morale_b8cbf706", "name": "20270102_英文卡_morale", "mode": "en_card", "subtype": "pk_arena", "mode_label": "噜噜 3P", "title": "总看成道德？morale 其实指士气", "alt_titles": ["多个 e，morale 意思全变了", "眼熟却总译错：morale 怎么用"], "cover_text": "morale", "collection": "每天一个易混词", "body": "听英文播客说到 team morale，我第一反应差点当成 moral 理解成“团队道德”。查了才发现词尾多个 e，重音直接挪到后面，讲的是士气和斗志。把这俩高频易混词和搭配摆在一起对比，扫两眼就不会再译歪了。", "topics": ["英语学习", "背单词", "四六级", "易混词", "职场英语", "英语词汇"], "topics_str": "#英语学习 #背单词 #四六级 #易混词 #职场英语 #英语词汇", "self_comment": "单独看都眼熟，放进长难句就容易卡壳", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 3, "publish_order": 7, "images": [{"url": "images/lulu_20270102_morale_b8cbf706/01_1900263e.png", "filename": "lulu_20270102_morale_b8cbf706_01.png"}, {"url": "images/lulu_20270102_morale_b8cbf706/02_cd586f5f.png", "filename": "lulu_20270102_morale_b8cbf706_02.png"}, {"url": "images/lulu_20270102_morale_b8cbf706/03_e61fc7c8.png", "filename": "lulu_20270102_morale_b8cbf706_03.png"}]}, {"id": "lumei_20270102_98c625ca", "name": "20270102_词汇测试_解雇", "mode": "zh_quiz", "subtype": "clean_rows", "mode_label": "噜妹 2P", "title": "10秒快问：「解雇」英文会几个", "alt_titles": ["v.解雇 的 7 个动词你能想几个", "职场高频：解雇别只会说 fire"], "cover_text": "v.解雇", "collection": "10秒词汇量挑战", "body": "说“被公司解雇”，我第一反应只能蹦出两个最基础的词。后一页按难度整理了七个纯动词，你十秒内能想到几个？", "topics": ["英语学习", "背单词", "测测你的词汇量", "职场英语", "英语同义替换", "英语口语"], "topics_str": "#英语学习 #背单词 #测测你的词汇量 #职场英语 #英语同义替换 #英语口语", "self_comment": "高阶那两个平时阅读见过，自己写还真想不起来", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 8, "images": [{"url": "images/lumei_20270102_98c625ca/01_9f106792.png", "filename": "lumei_20270102_98c625ca_01.png"}, {"url": "images/lumei_20270102_98c625ca/02_dd391c8d.png", "filename": "lumei_20270102_98c625ca_02.png"}]}, {"id": "lumei_20270102_318da1b5", "name": "20270102_词汇测试_讽刺的", "mode": "zh_quiz", "subtype": "tier_pods", "mode_label": "噜妹 2P", "title": "外刊表达「讽刺的」，这 7 词太准", "alt_titles": ["adj.讽刺的：从调侃到阴阳怪气", "读外刊攒下的 7 个“讽刺”形容词"], "cover_text": "adj.讽刺的", "collection": "10秒词汇量挑战", "body": "看剧遇到“好讽刺”，我以前总分不清哪个是反话调侃，哪个是暗戳戳说风凉话。后一页按火候理了七个形容词，你最顺嘴的是哪个？", "topics": ["英语学习", "背单词", "外刊精读", "经济学人", "托福", "英语地道表达"], "topics_str": "#英语学习 #背单词 #外刊精读 #经济学人 #托福 #英语地道表达", "self_comment": "其实还有个 c 开头形容“刻薄带刺”的外刊词没放进来，看谁先想到", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 9, "images": [{"url": "images/lumei_20270102_318da1b5/01_191cdf5c.png", "filename": "lumei_20270102_318da1b5_01.png"}, {"url": "images/lumei_20270102_318da1b5/02_1ee46bac.png", "filename": "lumei_20270102_318da1b5_02.png"}]}, {"id": "lumei_20270102_4e0c23f2", "name": "20270102_词汇测试_阻碍", "mode": "zh_quiz", "subtype": "clean_rows", "mode_label": "噜妹 2P", "title": "写作文词穷？v.阻碍 7 个替换", "alt_titles": ["表示「阻碍」，这 7 个动词真好用", "考研雅思写作：v.阻碍 你会几个"], "cover_text": "v.阻碍", "collection": "10秒词汇量挑战", "body": "以前练大作文写“阻碍”，我笔头翻来覆去总绕不开最基础那两个词。后一页按难度收了七个纯动词，先不往后翻，你能默写出几个？", "topics": ["英语学习", "背单词", "考研英语", "雅思", "英语写作", "英语同义替换"], "topics_str": "#英语学习 #背单词 #考研英语 #雅思 #英语写作 #英语同义替换", "self_comment": "高阶那两个平时阅读见过，自己写还真想不起来", "time": "18:30–20:30", "original": false, "ai": false, "date_label": "2027-01-02", "count": 2, "publish_order": 10, "images": [{"url": "images/lumei_20270102_4e0c23f2/01_41f51a47.png", "filename": "lumei_20270102_4e0c23f2_01.png"}, {"url": "images/lumei_20270102_4e0c23f2/02_77394413.png", "filename": "lumei_20270102_4e0c23f2_02.png"}]}];
+(() => {
+  'use strict';
+
+  const STORAGE_PUBLISHED = 'ew_preview_published_v1';
+  const STORAGE_THEME = 'ew_preview_theme_v1';
+
+  const ICONS = {
+    save: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2.5"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/><path d="m6.5 14.5 2.5-2.5 2.2 2.2 2.3-2.7 1.5 1.8"/></svg>',
+    copy: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    check: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+    download: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>',
+  };
+
+  const FILE_CACHE = new Map();
+  const FAILED_URLS = new Set();
+  const SESSION_COPIED = new Map();
+  const SESSION_USED_TOPICS = new Map();
+  const SESSION_SAVED = new Set();
+  const OPEN_DRAWERS = new Set();
+  const SELECTED_TITLE_IDX = new Map();
+
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let activePackIdx = -1;
+  let activeSlideIdx = 0;
+  let toastTimer = null;
+  let lbStatusTimer = null;
+  let isPreloading = false;
+
+  const NORMALIZED_PACKS = (Array.isArray(PACKS) ? PACKS : []).map((raw, index) => {
+    const topics = parseTopics(raw.topics, raw.topics_str);
+    const topicsFormatted = topics.map((t) => `#${t}`).join(' ');
+    const images = Array.isArray(raw.images) ? raw.images : [];
+    const dateMatch = String(raw.name || '').match(/^(\d{4})(\d{2})(\d{2})_/);
+    const dateLabel = raw.date_label || (dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : '');
+    const mode = raw.mode === 'zh_quiz' ? 'zh_quiz' : (raw.mode === 'en_quote' ? 'en_quote' : 'en_card');
+    const defaultLabel = mode === 'en_quote' ? '单图轻卡 1P' : (mode === 'zh_quiz' ? '噜妹 2P' : `噜噜 ${images.length || 5}P`);
+    const primaryTitle = String(raw.title || raw.name || '');
+    const altTitles = Array.isArray(raw.alt_titles)
+      ? raw.alt_titles.map((t) => String(t).trim()).filter((t) => t && t !== primaryTitle).slice(0, 2)
+      : [];
+    const titleOptions = [primaryTitle, ...altTitles].filter(Boolean);
+    const defaultCol = mode === 'en_quote' ? '' : (mode === 'zh_quiz' ? '10秒词汇量挑战' : '每天一个易混词');
+    return {
+      ...raw,
+      _idx: index,
+      publish_order: Number(raw.publish_order || (index + 1)),
+      mode,
+      mode_label: raw.mode_label || defaultLabel,
+      title: primaryTitle,
+      alt_titles: altTitles,
+      title_options: titleOptions,
+      cover_text: String(raw.cover_text || raw.title || ''),
+      collection: raw.collection !== undefined ? String(raw.collection) : defaultCol,
+      body: String(raw.body || ''),
+      topics,
+      topics_formatted: topicsFormatted,
+      self_comment: String(raw.self_comment || ''),
+      time: String(raw.time || ''),
+      original: Boolean(raw.original),
+      ai: Boolean(raw.ai),
+      date_label: dateLabel,
+      images,
+      count: images.length,
+      storageKey: `${raw.name || raw.id || index}`,
+    };
+  });
+
+  const publishedSet = loadPublishedSet();
+
+  const els = {
+    headerSummary: document.getElementById('header-summary'),
+    preloadPill: document.getElementById('preload-pill'),
+    preloadLabel: document.getElementById('preload-label'),
+    preloadBar: document.getElementById('preload-bar'),
+    themeToggle: document.getElementById('theme-toggle'),
+    webviewAlert: document.getElementById('webview-alert'),
+    batchBar: document.getElementById('batch-bar'),
+    filterTabs: document.getElementById('filter-tabs'),
+    searchWrap: document.getElementById('search-wrap'),
+    searchInput: document.getElementById('pack-search'),
+    searchClear: document.getElementById('search-clear'),
+    cardsGrid: document.getElementById('cards-grid'),
+    emptyState: document.getElementById('empty-state'),
+    resetFilters: document.getElementById('reset-filters'),
+    lightbox: document.getElementById('lightbox'),
+    lbBadge: document.getElementById('lb-badge'),
+    lbTitle: document.getElementById('lb-title'),
+    lbCounter: document.getElementById('lb-counter'),
+    lbClose: document.getElementById('lb-close'),
+    lbPrev: document.getElementById('lb-prev'),
+    lbNext: document.getElementById('lb-next'),
+    lbTrack: document.getElementById('lb-track'),
+    lbFilmstrip: document.getElementById('lb-filmstrip'),
+    lbSaveOne: document.getElementById('lb-save-one'),
+    lbSaveOneLabel: document.getElementById('lb-save-one-label'),
+    lbSaveSet: document.getElementById('lb-save-set'),
+    lbSaveSetLabel: document.getElementById('lb-save-set-label'),
+    lbStatus: document.getElementById('lb-status'),
+    toastPop: document.getElementById('toast-pop'),
+    toastMsg: document.getElementById('toast-msg'),
+    srAnnouncer: document.getElementById('sr-announcer'),
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function parseTopics(rawList, rawStr) {
+    if (Array.isArray(rawList) && rawList.length > 0) {
+      return rawList.map((item) => String(item).trim().replace(/^#+/, '')).filter(Boolean);
+    }
+    const text = String(rawStr || '').trim();
+    if (!text) return [];
+    const tokens = text.includes('\n') ? text.split(/\r?\n/) : text.split(/\s+/);
+    return tokens.map((item) => item.trim().replace(/^#+/, '')).filter(Boolean);
+  }
+
+  function loadPublishedSet() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PUBLISHED) || '[]');
+      return new Set(Array.isArray(saved) ? saved : []);
+    } catch {
+      return new Set();
+    }
+  }
+
+  function savePublishedSet() {
+    try {
+      localStorage.setItem(STORAGE_PUBLISHED, JSON.stringify([...publishedSet]));
+    } catch {
+      // Ignore private-browsing storage restrictions.
+    }
+  }
+
+  function getPackStepSet(store, key) {
+    if (!store.has(key)) store.set(key, new Set());
+    return store.get(key);
+  }
+
+  function detectInAppWebView() {
+    const ua = navigator.userAgent || '';
+    return /MicroMessenger|QQ\/|Weibo|DingTalk|Lark|Feishu|xhs|XiaoHongShu|Aweme|ByteLocale/i.test(ua);
+  }
+
+  /* Theme management */
+  const darkMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(pref) {
+    const root = document.documentElement;
+    if (pref === 'light' || pref === 'dark') {
+      root.setAttribute('data-theme', pref);
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    const resolved = pref === 'light' || pref === 'dark' ? pref : (darkMedia.matches ? 'dark' : 'light');
+    root.setAttribute('data-resolved-theme', resolved);
+    els.themeToggle.setAttribute(
+      'aria-label',
+      resolved === 'dark' ? '切换到浅色外观' : '切换到深色外观'
+    );
+  }
+
+  function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(STORAGE_THEME); } catch {}
+    applyTheme(saved);
+    darkMedia.addEventListener('change', () => {
+      let current = null;
+      try { current = localStorage.getItem(STORAGE_THEME); } catch {}
+      if (!current) applyTheme(null);
+    });
+    els.themeToggle.addEventListener('click', () => {
+      const resolved = document.documentElement.getAttribute('data-resolved-theme');
+      const next = resolved === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(STORAGE_THEME, next); } catch {}
+      applyTheme(next);
+    });
+  }
+
+  /* Accessible notifications */
+  function announce(msg) {
+    if (typeof document.ariaNotify === 'function') {
+      try {
+        document.ariaNotify(msg);
+        return;
+      } catch {
+        // Fall back to polite live region.
+      }
+    }
+    els.srAnnouncer.textContent = '';
+    requestAnimationFrame(() => {
+      els.srAnnouncer.textContent = msg;
+    });
+  }
+
+  function showLightboxStatus(msg, ms = 2400) {
+    els.lbStatus.textContent = msg;
+    els.lbStatus.hidden = false;
+    clearTimeout(lbStatusTimer);
+    lbStatusTimer = setTimeout(() => {
+      els.lbStatus.hidden = true;
+    }, ms);
+  }
+
+  function hideToast() {
+    const pop = els.toastPop;
+    if (typeof pop.hidePopover === 'function') {
+      try {
+        if (pop.matches(':popover-open')) pop.hidePopover();
+      } catch {
+        pop.classList.remove('is-open');
+      }
+    } else {
+      pop.classList.remove('is-open');
+    }
+  }
+
+  function scheduleToastHide(ms) {
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (!els.toastPop.matches(':focus-within') && !els.toastPop.matches(':hover')) {
+        hideToast();
+      }
+    }, ms);
+  }
+
+  function showToast(msg, ms = 2600) {
+    if (els.lightbox.open) {
+      showLightboxStatus(msg, ms);
+      return;
+    }
+    els.toastMsg.textContent = msg;
+    const pop = els.toastPop;
+    if (typeof pop.showPopover === 'function') {
+      try {
+        if (!pop.matches(':popover-open')) pop.showPopover();
+      } catch {
+        pop.classList.add('is-open');
+      }
+    } else {
+      pop.classList.add('is-open');
+    }
+    announce(msg);
+    scheduleToastHide(ms);
+  }
+
+  /* Image caching & Safari Web Share */
+  async function loadImageFile(imgObj) {
+    if (FILE_CACHE.has(imgObj.url)) return FILE_CACHE.get(imgObj.url);
+    const res = await fetch(imgObj.url, { cache: 'force-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const blob = await res.blob();
+    const file = new File([blob], imgObj.filename, { type: blob.type || 'image/png' });
+    FILE_CACHE.set(imgObj.url, file);
+    FAILED_URLS.delete(imgObj.url);
+    return file;
+  }
+
+  function updatePreloadUi(total) {
+    const ready = FILE_CACHE.size;
+    const failed = FAILED_URLS.size;
+    els.preloadBar.max = Math.max(total, 1);
+    els.preloadBar.value = ready;
+    els.preloadPill.classList.remove('is-ready', 'is-error');
+    if (total === 0) {
+      els.preloadLabel.textContent = '暂无图片';
+      els.preloadBar.classList.add('is-done');
+      return;
+    }
+    if (ready >= total) {
+      els.preloadLabel.innerHTML = `${total} 张<span class="hide-xs">原图</span>已就绪`;
+      els.preloadPill.classList.add('is-ready');
+      els.preloadBar.classList.add('is-done');
+      return;
+    }
+    if (!isPreloading && failed > 0) {
+      els.preloadLabel.textContent = `${failed} 失败 · 重试`;
+      els.preloadPill.classList.add('is-error');
+      return;
+    }
+    els.preloadLabel.innerHTML = `<span class="hide-xs">原图</span>加载 ${ready}/${total}`;
+  }
+
+  async function preloadAll() {
+    if (isPreloading) return;
+    const allImgs = NORMALIZED_PACKS.flatMap((p) => p.images);
+    const pending = allImgs.filter((im) => !FILE_CACHE.has(im.url));
+    if (pending.length === 0) {
+      updatePreloadUi(allImgs.length);
+      return;
+    }
+    isPreloading = true;
+    FAILED_URLS.clear();
+    updatePreloadUi(allImgs.length);
+
+    let cursor = 0;
+    async function worker() {
+      while (cursor < pending.length) {
+        const item = pending[cursor++];
+        try {
+          await loadImageFile(item);
+        } catch {
+          FAILED_URLS.add(item.url);
+        }
+        updatePreloadUi(allImgs.length);
+      }
+    }
+
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    isPreloading = false;
+    updatePreloadUi(allImgs.length);
+  }
+
+  function canShareFiles(files) {
+    try {
+      return Boolean(navigator.share && navigator.canShare && navigator.canShare({ files }));
+    } catch {
+      return false;
+    }
+  }
+
+  function triggerDownload(url, filename) {
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function markPackSavedInDom(packKey) {
+    SESSION_SAVED.add(packKey);
+    const pack = NORMALIZED_PACKS.find((p) => p.storageKey === packKey);
+    if (!pack) return;
+    const btn = els.cardsGrid.querySelector(`[data-save-pack="${pack._idx}"]`);
+    if (btn) {
+      btn.classList.add('is-saved');
+      btn.innerHTML = `${ICONS.check}<span>已唤起保存 · 再存本套（${pack.count} 张）</span>`;
+    }
+  }
+
+  async function shareOrDownload(imgObjs, titleLabel, packKey = null) {
+    if (!imgObjs.length) return;
+    const cached = imgObjs.map((o) => FILE_CACHE.get(o.url)).filter(Boolean);
+    let files = cached;
+    let hadToFetch = false;
+
+    if (files.length !== imgObjs.length) {
+      hadToFetch = true;
+      showToast('正在加载高清原图，请稍候…', 1800);
+      try {
+        files = await Promise.all(imgObjs.map(loadImageFile));
+      } catch {
+        showToast('有原图加载失败，请检查网络后重试', 3200);
+        return;
+      }
+    }
+
+    if (canShareFiles(files)) {
+      try {
+        await navigator.share({ files, title: titleLabel });
+        if (packKey) markPackSavedInDom(packKey);
+        showToast(`已唤起系统相册保存（${files.length} 张）`);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        if (err && err.name === 'NotAllowedError' && hadToFetch) {
+          showToast('原图已缓存完成，请再轻点一次即可唤起相册保存', 3600);
+          return;
+        }
+        if (files.length > 10) {
+          showToast('iPhone 单次分享上限约 10 张，建议点下方单套按钮逐套存相册', 4000);
+          return;
+        }
+      }
+    }
+
+    showToast(`开始下载 ${imgObjs.length} 张无损 PNG…`, 2400);
+    if (packKey) markPackSavedInDom(packKey);
+    for (let i = 0; i < imgObjs.length; i += 1) {
+      triggerDownload(imgObjs[i].url, imgObjs[i].filename);
+      if (i < imgObjs.length - 1) {
+        await new Promise((resolve) => setTimeout(resolve, 260));
+      }
+    }
+  }
+
+  /* Clipboard helper */
+  async function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Fall through to legacy textarea copy.
+      }
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function activeTitleForPack(pack) {
+    const sel = SELECTED_TITLE_IDX.get(pack.storageKey) || 0;
+    return pack.title_options[sel] || pack.title;
+  }
+
+  async function handleCopyField(packIdx, field, btnEl) {
+    const pack = NORMALIZED_PACKS[packIdx];
+    if (!pack) return;
+    const map = {
+      title: { text: activeTitleForPack(pack), label: '标题' },
+      body: { text: pack.body, label: '正文' },
+      topics: { text: pack.topics_formatted, label: '全部话题' },
+      self_comment: { text: pack.self_comment, label: '备用自评' },
+    };
+    const entry = map[field];
+    if (!entry || !entry.text) {
+      showToast('该字段内容为空');
+      return;
+    }
+    const ok = await copyText(entry.text);
+    if (!ok) {
+      showToast('复制失败，请展开下方文案手动长按选择', 3200);
+      return;
+    }
+    getPackStepSet(SESSION_COPIED, pack.storageKey).add(field);
+    showToast(`已复制${entry.label}`);
+
+    const cardBtn = els.cardsGrid.querySelector(
+      `.btn-copy[data-copy-pack="${packIdx}"][data-copy-field="${field}"]`
+    );
+    const targetBtn = btnEl && btnEl.classList.contains('btn-copy') ? btnEl : cardBtn;
+    if (targetBtn) {
+      const labelText = field === 'title' ? '复制标题' : field === 'body' ? '复制正文' : '复制话题';
+      targetBtn.classList.add('is-done', 'is-copied');
+      targetBtn.innerHTML = `${ICONS.check}<span>已复制</span>`;
+      setTimeout(() => {
+        targetBtn.classList.remove('is-copied');
+        targetBtn.innerHTML = `${ICONS.check}<span>${labelText}</span>`;
+      }, 1500);
+    }
+  }
+
+  /* Render batch bar & filter tabs */
+  function renderBatchBar() {
+    if (NORMALIZED_PACKS.length <= 1) {
+      els.batchBar.innerHTML = '';
+      return;
+    }
+    const totalImgs = NORMALIZED_PACKS.reduce((sum, p) => sum + p.count, 0);
+    const luluImgs = NORMALIZED_PACKS.filter((p) => p.mode === 'en_card').reduce((sum, p) => sum + p.count, 0);
+    const lumeiImgs = NORMALIZED_PACKS.filter((p) => p.mode === 'zh_quiz').reduce((sum, p) => sum + p.count, 0);
+    const quoteImgs = NORMALIZED_PACKS.filter((p) => p.mode === 'en_quote').reduce((sum, p) => sum + p.count, 0);
+
+    const buttons = [];
+    if (luluImgs > 0) {
+      buttons.push(`<button type="button" class="btn btn-lulu" data-batch="en_card">${ICONS.save}<span>存噜噜 (${luluImgs}张)</span></button>`);
+    }
+    if (lumeiImgs > 0) {
+      buttons.push(`<button type="button" class="btn btn-lumei" data-batch="zh_quiz">${ICONS.save}<span>存噜妹 (${lumeiImgs}张)</span></button>`);
+    }
+    if (quoteImgs > 0) {
+      buttons.push(`<button type="button" class="btn btn-quote" data-batch="en_quote">${ICONS.save}<span>存轻卡 (${quoteImgs}张)</span></button>`);
+    }
+    buttons.push(`<button type="button" class="btn btn-primary btn-batch-all" data-batch="all">${ICONS.save}<span>一键存全部（${totalImgs} 张）</span></button>`);
+    els.batchBar.innerHTML = buttons.join('');
+  }
+
+  function renderFilterTabs() {
+    const total = NORMALIZED_PACKS.length;
+    const luluCount = NORMALIZED_PACKS.filter((p) => p.mode === 'en_card').length;
+    const lumeiCount = NORMALIZED_PACKS.filter((p) => p.mode === 'zh_quiz').length;
+    const quoteCount = NORMALIZED_PACKS.filter((p) => p.mode === 'en_quote').length;
+    const publishedCount = NORMALIZED_PACKS.filter((p) => publishedSet.has(p.storageKey)).length;
+    const todoCount = total - publishedCount;
+
+    const tabs = [{ id: 'all', html: `全部 (${total})`, dot: '' }];
+    if (luluCount > 0) tabs.push({ id: 'en_card', html: `噜噜 (${luluCount})`, dot: 'chip-dot-lulu' });
+    if (lumeiCount > 0) tabs.push({ id: 'zh_quiz', html: `噜妹 (${lumeiCount})`, dot: 'chip-dot-lumei' });
+    if (quoteCount > 0) tabs.push({ id: 'en_quote', html: `轻词卡 (${quoteCount})`, dot: 'chip-dot-quote' });
+    if (total > 1) tabs.push({ id: 'todo', html: `待发 (${todoCount})`, dot: '' });
+    if (publishedCount > 0) tabs.push({ id: 'done', html: `已发 (${publishedCount})`, dot: '' });
+
+    if (!tabs.some((t) => t.id === currentFilter)) {
+      currentFilter = 'all';
+    }
+
+    els.filterTabs.innerHTML = tabs
+      .map((tab) => {
+        const dotHtml = tab.dot ? `<span class="chip-dot ${tab.dot}" aria-hidden="true"></span>` : '';
+        const pressed = currentFilter === tab.id ? 'true' : 'false';
+        return `<button type="button" class="filter-chip" data-filter="${tab.id}" aria-pressed="${pressed}">${dotHtml}<span>${tab.html}</span></button>`;
+      })
+      .join('');
+
+    const totalImgs = NORMALIZED_PACKS.reduce((sum, p) => sum + p.count, 0);
+    els.headerSummary.textContent = publishedCount > 0
+      ? `${total} 套 ${totalImgs} 张 · 已发 ${publishedCount}/${total}`
+      : `${total} 套 ${totalImgs} 张`;
+
+    els.searchWrap.hidden = total < 4;
+  }
+
+  function matchesFilter(pack) {
+    if (currentFilter === 'en_card' && pack.mode !== 'en_card') return false;
+    if (currentFilter === 'zh_quiz' && pack.mode !== 'zh_quiz') return false;
+    if (currentFilter === 'en_quote' && pack.mode !== 'en_quote') return false;
+    if (currentFilter === 'todo' && publishedSet.has(pack.storageKey)) return false;
+    if (currentFilter === 'done' && !publishedSet.has(pack.storageKey)) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const hay = `${pack.cover_text} ${pack.title} ${pack.collection} ${pack.topics.join(' ')} ${pack.body}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }
+
+  function buildCardHtml(pack, visibleIdx) {
+    const badgeCls = pack.mode === 'en_quote' ? 'mode-badge-quote' : (pack.mode === 'zh_quiz' ? 'mode-badge-lumei' : 'mode-badge-lulu');
+    const saveCls = pack.mode === 'en_quote' ? 'btn-quote' : (pack.mode === 'zh_quiz' ? 'btn-lumei' : 'btn-lulu');
+    const isPublished = publishedSet.has(pack.storageKey);
+    const copiedSet = SESSION_COPIED.get(pack.storageKey) || new Set();
+    const usedTopics = SESSION_USED_TOPICS.get(pack.storageKey) || new Set();
+    const isSaved = SESSION_SAVED.has(pack.storageKey);
+    const drawerOpen = OPEN_DRAWERS.has(pack.storageKey) ? ' open' : '';
+    const selTitleIdx = SELECTED_TITLE_IDX.get(pack.storageKey) || 0;
+    const currentTitle = activeTitleForPack(pack);
+
+    const thumbsHtml = pack.images
+      .map((im, imgIdx) => {
+        const isFirstLcp = visibleIdx === 0 && imgIdx === 0;
+        const isAboveFold = visibleIdx < 2;
+        const loadAttr = isFirstLcp ? 'fetchpriority="high"' : (isAboveFold ? '' : 'loading="lazy"');
+        const badgeClsName = imgIdx === 0 ? 'thumb-idx thumb-idx-cover' : 'thumb-idx';
+        const badgeLabel = imgIdx === 0 ? '封面' : `P${imgIdx + 1}`;
+        return `
+          <button type="button" class="thumb-btn" data-open-pack="${pack._idx}" data-open-img="${imgIdx}" aria-label="预览 ${escapeHtml(pack.cover_text)} 第 ${imgIdx + 1} 张卡片">
+            <img ${loadAttr} src="${escapeHtml(im.url)}" alt="${escapeHtml(pack.cover_text)} 第 ${imgIdx + 1} 页" width="1080" height="1440" decoding="async" />
+            <span class="${badgeClsName}">${badgeLabel}</span>
+          </button>`;
+      })
+      .join('');
+
+    const topicChipsHtml = pack.topics
+      .map((topic) => {
+        const used = usedTopics.has(topic);
+        return `<button type="button" class="topic-chip${used ? ' is-used' : ''}" data-pack="${pack._idx}" data-topic="${escapeHtml(topic)}">${used ? ICONS.check : ''}<span>#${escapeHtml(topic)}</span></button>`;
+      })
+      .join('');
+
+    const selfCommentBlock = pack.self_comment
+      ? `
+        <div>
+          <div class="drawer-section-head">
+            <span>备用自评（默认不发，破冰按需用）</span>
+            <button type="button" class="mini-link-btn" data-copy-pack="${pack._idx}" data-copy-field="self_comment">复制自评</button>
+          </div>
+          <div class="copy-preview-box" role="region" aria-label="备用自评内容" tabindex="0">${escapeHtml(pack.self_comment)}</div>
+        </div>`
+      : '';
+
+    const metaPills = [
+      `合集：${pack.collection || '独立单篇（不选合集）'}`,
+      `原创：${pack.original ? '勾选' : '不勾'}`,
+      `AI声明：${pack.ai ? '勾选' : '不勾'}`,
+    ];
+    if (pack.time) metaPills.push(`时段：${pack.time}`);
+    if (pack.date_label) metaPills.push(pack.date_label);
+
+    const copyBtn = (field, label) => {
+      const done = copiedSet.has(field);
+      return `<button type="button" class="btn btn-copy${done ? ' is-done' : ''}" data-copy-pack="${pack._idx}" data-copy-field="${field}">${done ? ICONS.check : ICONS.copy}<span>${label}</span></button>`;
+    };
+
+    const saveText = isSaved ? `已唤起保存 · 再存本套（${pack.count} 张）` : `一键存本套到相册（${pack.count} 张）`;
+    const orderHtml = NORMALIZED_PACKS.length > 1
+      ? `<span class="order-pill">建议发布序 #${pack.publish_order}</span>`
+      : '';
+    const colHtml = pack.collection
+      ? `<span class="collection-tag">${escapeHtml(pack.collection)}</span>`
+      : '';
+    const titleSwitcherHtml = pack.title_options.length > 1
+      ? `<div class="title-switcher" role="group" aria-label="切换备选标题">${
+          pack.title_options
+            .map((opt, tIdx) => {
+              const label = tIdx === 0 ? '主标题' : `备选标题 ${tIdx + 1}`;
+              return `<button type="button" class="title-seg-btn" data-select-title="${pack._idx}" data-title-idx="${tIdx}" aria-pressed="${selTitleIdx === tIdx ? 'true' : 'false'}">${label}</button>`;
+            })
+            .join('')
+        }</div>`
+      : '';
+
+    return `
+      <article class="pack-card${isPublished ? ' is-published' : ''}" data-mode="${pack.mode}" data-pack-key="${escapeHtml(pack.storageKey)}">
+        <div class="card-top">
+          <div class="card-badges">
+            ${orderHtml}
+            <span class="mode-badge ${badgeCls}">${escapeHtml(pack.mode_label)}</span>
+            ${colHtml}
+          </div>
+          <button type="button" class="pub-toggle" data-toggle-pub="${pack._idx}" aria-pressed="${isPublished ? 'true' : 'false'}">
+            ${isPublished ? ICONS.check : ''}<span>${isPublished ? '已发布' : '标记已发'}</span>
+          </button>
+        </div>
+
+        <div class="card-headline">
+          <h2 class="card-keyword">${escapeHtml(pack.cover_text)}</h2>
+          <p class="card-title-text" data-title-display="${pack._idx}">${escapeHtml(currentTitle)}</p>
+          ${titleSwitcherHtml}
+        </div>
+
+        <div class="thumbs-strip" role="region" aria-label="${escapeHtml(pack.cover_text)} 套图缩略图">${thumbsHtml}</div>
+
+        <div class="card-actions">
+          <button type="button" class="btn btn-save ${saveCls}${isSaved ? ' is-saved' : ''}" data-save-pack="${pack._idx}">
+            ${isSaved ? ICONS.check : ICONS.save}<span>${escapeHtml(saveText)}</span>
+          </button>
+          <div class="copy-grid">
+            ${copyBtn('title', '复制标题')}
+            ${copyBtn('body', '复制正文')}
+            ${copyBtn('topics', '复制话题')}
+          </div>
+        </div>
+
+        <details class="copy-drawer" data-drawer-key="${escapeHtml(pack.storageKey)}"${drawerOpen}>
+          <summary>
+            <span>展开文案与逐个话题</span>
+            <span class="drawer-meta">${pack.body.length} 字 · ${pack.topics.length} 话题</span>
+          </summary>
+          <div class="drawer-body">
+            <div>
+              <div class="drawer-section-head">
+                <span>正文预览（${pack.body.length} 字）</span>
+                <button type="button" class="mini-link-btn" data-copy-pack="${pack._idx}" data-copy-field="body">复制全文</button>
+              </div>
+              <div class="copy-preview-box" role="region" aria-label="${escapeHtml(pack.cover_text)} 正文预览" tabindex="0">${escapeHtml(pack.body)}</div>
+            </div>
+            <div>
+              <div class="drawer-section-head">
+                <span>逐个轻点复制话题（小红书手选蓝字更顺手）</span>
+                <button type="button" class="mini-link-btn" data-copy-pack="${pack._idx}" data-copy-field="topics">复制全部</button>
+              </div>
+              <div class="topic-chips">${topicChipsHtml}</div>
+            </div>
+            ${selfCommentBlock}
+            <div class="meta-checklist">
+              ${metaPills.map((item) => `<span class="meta-pill">${escapeHtml(item)}</span>`).join('')}
+            </div>
+          </div>
+        </details>
+      </article>`;
+  }
+
+  function renderCards() {
+    const visible = NORMALIZED_PACKS.filter(matchesFilter);
+    els.cardsGrid.innerHTML = visible.map((pack, i) => buildCardHtml(pack, i)).join('');
+    els.emptyState.hidden = visible.length > 0;
+  }
+
+  /* Native <dialog> Lightbox with smooth swipe & Safari/Firefox exit fallback */
+  let supportsDisplayTransition;
+  function canTransitionDisplay() {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+      return false;
+    }
+    const probe = document.createElement('div');
+    probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = 'none';
+    supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+    probe.remove();
+    return supportsDisplayTransition;
+  }
+
+  function supportsTopLayerExit() {
+    return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
+  }
+
+  async function closeLightbox() {
+    const dlg = els.lightbox;
+    if (!dlg.open) return;
+    if (!supportsTopLayerExit()) {
+      dlg.setAttribute('data-closing', '');
+      const anims = dlg.getAnimations({ subtree: true });
+      if (anims.length > 0) {
+        await Promise.race([
+          Promise.allSettled(anims.map((a) => a.finished)),
+          new Promise((resolve) => setTimeout(resolve, 400)),
+        ]);
+      }
+      if (!dlg.hasAttribute('data-closing')) return;
+      dlg.removeAttribute('data-closing');
+    }
+    dlg.close();
+  }
+
+  function syncLightboxSlideState(slideIdx) {
+    const pack = NORMALIZED_PACKS[activePackIdx];
+    if (!pack) return;
+    const clamped = Math.max(0, Math.min(slideIdx, pack.images.length - 1));
+    activeSlideIdx = clamped;
+    els.lbCounter.textContent = `${clamped + 1} / ${pack.images.length}`;
+    els.lbSaveOneLabel.textContent = `存第 ${clamped + 1} 张`;
+    els.lbPrev.disabled = clamped <= 0;
+    els.lbNext.disabled = clamped >= pack.images.length - 1;
+    els.lbFilmstrip.querySelectorAll('.lb-film-btn').forEach((btn, idx) => {
+      btn.classList.toggle('is-active', idx === clamped);
+      btn.setAttribute('aria-current', idx === clamped ? 'true' : 'false');
+    });
+  }
+
+  function scrollLightboxTo(slideIdx, instant = false) {
+    const slide = els.lbTrack.children[slideIdx];
+    if (!slide) return;
+    slide.scrollIntoView({
+      behavior: instant ? 'instant' : 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+    syncLightboxSlideState(slideIdx);
+  }
+
+  function openLightbox(packIdx, imgIdx) {
+    const pack = NORMALIZED_PACKS[packIdx];
+    if (!pack || !pack.images.length) return;
+    activePackIdx = packIdx;
+    els.lbStatus.hidden = true;
+
+    const badgeCls = pack.mode === 'en_quote' ? 'mode-badge-quote' : (pack.mode === 'zh_quiz' ? 'mode-badge-lumei' : 'mode-badge-lulu');
+    els.lbBadge.className = `mode-badge ${badgeCls}`;
+    els.lbBadge.textContent = pack.mode_label;
+    els.lbTitle.textContent = activeTitleForPack(pack);
+    els.lbSaveSetLabel.textContent = `一键存整套（${pack.count} 张）`;
+
+    els.lbTrack.innerHTML = pack.images
+      .map(
+        (im, i) => `
+          <div class="lb-slide" data-slide="${i}">
+            <img src="${escapeHtml(im.url)}" alt="${escapeHtml(pack.cover_text)} 第 ${i + 1} / ${pack.count} 张" width="1080" height="1440" />
+          </div>`
+      )
+      .join('');
+
+    els.lbFilmstrip.innerHTML = pack.images
+      .map(
+        (im, i) => `
+          <button type="button" class="lb-film-btn" data-jump-slide="${i}" aria-label="跳至第 ${i + 1} 张">
+            <img src="${escapeHtml(im.url)}" alt="" width="1080" height="1440" />
+          </button>`
+      )
+      .join('');
+
+    els.lightbox.removeAttribute('data-closing');
+    els.lightbox.showModal();
+    requestAnimationFrame(() => scrollLightboxTo(imgIdx, true));
+  }
+
+  function initLightboxEvents() {
+    els.lbClose.addEventListener('click', () => closeLightbox());
+    els.lightbox.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeLightbox();
+    });
+
+    let backdropDown = null;
+    els.lightbox.addEventListener('pointerdown', (e) => {
+      if (e.target === els.lightbox || e.target.classList.contains('lb-slide')) {
+        backdropDown = { x: e.clientX, y: e.clientY };
+      } else {
+        backdropDown = null;
+      }
+    });
+    els.lightbox.addEventListener('pointerup', (e) => {
+      if (!backdropDown) return;
+      const moved = Math.hypot(e.clientX - backdropDown.x, e.clientY - backdropDown.y);
+      const isBackdrop = e.target === els.lightbox || e.target.classList.contains('lb-slide');
+      backdropDown = null;
+      if (isBackdrop && moved < 10) closeLightbox();
+    });
+
+    let scrollRaf = 0;
+    els.lbTrack.addEventListener('scroll', () => {
+      cancelAnimationFrame(scrollRaf);
+      scrollRaf = requestAnimationFrame(() => {
+        const width = els.lbTrack.clientWidth || 1;
+        const idx = Math.round(els.lbTrack.scrollLeft / width);
+        if (idx !== activeSlideIdx) syncLightboxSlideState(idx);
+      });
+    }, { passive: true });
+
+    els.lbPrev.addEventListener('click', () => scrollLightboxTo(activeSlideIdx - 1));
+    els.lbNext.addEventListener('click', () => scrollLightboxTo(activeSlideIdx + 1));
+
+    els.lbFilmstrip.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-slide]');
+      if (!btn) return;
+      scrollLightboxTo(Number(btn.dataset.jumpSlide));
+    });
+
+    els.lbSaveOne.addEventListener('click', () => {
+      const pack = NORMALIZED_PACKS[activePackIdx];
+      if (!pack || !pack.images[activeSlideIdx]) return;
+      shareOrDownload([pack.images[activeSlideIdx]], pack.images[activeSlideIdx].filename);
+    });
+
+    els.lbSaveSet.addEventListener('click', () => {
+      const pack = NORMALIZED_PACKS[activePackIdx];
+      if (!pack) return;
+      shareOrDownload(pack.images, pack.title, pack.storageKey);
+    });
+
+    els.lightbox.addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-lb-copy]');
+      if (copyBtn && activePackIdx >= 0) {
+        handleCopyField(activePackIdx, copyBtn.dataset.lbCopy, null);
+      }
+    });
+
+    els.lightbox.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        scrollLightboxTo(activeSlideIdx - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        scrollLightboxTo(activeSlideIdx + 1);
+      }
+    });
+  }
+
+  /* Global delegated interactions */
+  function initInteractions() {
+    els.toastPop.addEventListener('mouseleave', () => scheduleToastHide(1200));
+    els.toastPop.addEventListener('focusout', () => scheduleToastHide(1200));
+
+    els.cardsGrid.addEventListener('toggle', (e) => {
+      const details = e.target;
+      if (!(details instanceof HTMLDetailsElement)) return;
+      const key = details.dataset.drawerKey;
+      if (!key) return;
+      if (details.open) {
+        OPEN_DRAWERS.add(key);
+      } else {
+        OPEN_DRAWERS.delete(key);
+      }
+    }, { capture: true });
+
+    els.preloadPill.addEventListener('click', () => {
+      if (FAILED_URLS.size > 0) {
+        preloadAll();
+      } else {
+        showToast(`当前已缓存 ${FILE_CACHE.size} 张无损 PNG 原图`);
+      }
+    });
+
+    els.batchBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-batch]');
+      if (!btn) return;
+      const scope = btn.dataset.batch;
+      const targetPacks = NORMALIZED_PACKS.filter((p) => scope === 'all' || p.mode === scope);
+      const imgs = targetPacks.flatMap((p) => p.images);
+      const labelMap = {
+        all: 'EnglishWord 全部套图',
+        en_card: 'EnglishWord 全部噜噜',
+        zh_quiz: 'EnglishWord 全部噜妹',
+        en_quote: 'EnglishWord 全部轻词卡',
+      };
+      shareOrDownload(imgs, labelMap[scope] || 'EnglishWord 套图');
+    });
+
+    els.filterTabs.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-filter]');
+      if (!chip) return;
+      currentFilter = chip.dataset.filter;
+      renderFilterTabs();
+      renderCards();
+    });
+
+    els.searchInput.addEventListener('input', () => {
+      searchQuery = els.searchInput.value.trim();
+      els.searchClear.hidden = !searchQuery;
+      renderCards();
+    });
+
+    els.searchClear.addEventListener('click', () => {
+      els.searchInput.value = '';
+      searchQuery = '';
+      els.searchClear.hidden = true;
+      renderCards();
+      els.searchInput.focus();
+    });
+
+    els.resetFilters.addEventListener('click', () => {
+      currentFilter = 'all';
+      searchQuery = '';
+      els.searchInput.value = '';
+      els.searchClear.hidden = true;
+      renderFilterTabs();
+      renderCards();
+    });
+
+    els.cardsGrid.addEventListener('click', async (e) => {
+      const titleSegBtn = e.target.closest('[data-select-title]');
+      if (titleSegBtn) {
+        const pIdx = Number(titleSegBtn.dataset.selectTitle);
+        const tIdx = Number(titleSegBtn.dataset.titleIdx);
+        const pack = NORMALIZED_PACKS[pIdx];
+        if (!pack) return;
+        SELECTED_TITLE_IDX.set(pack.storageKey, tIdx);
+        SESSION_COPIED.get(pack.storageKey)?.delete('title');
+        renderCards();
+        const chosen = activeTitleForPack(pack);
+        const copied = await copyText(chosen);
+        if (copied) {
+          getPackStepSet(SESSION_COPIED, pack.storageKey).add('title');
+          renderCards();
+          showToast(`已切换并复制：${chosen}`);
+        }
+        return;
+      }
+
+      const thumb = e.target.closest('[data-open-pack]');
+      if (thumb) {
+        openLightbox(Number(thumb.dataset.openPack), Number(thumb.dataset.openImg));
+        return;
+      }
+
+      const saveBtn = e.target.closest('[data-save-pack]');
+      if (saveBtn) {
+        const pack = NORMALIZED_PACKS[Number(saveBtn.dataset.savePack)];
+        if (pack) shareOrDownload(pack.images, pack.title, pack.storageKey);
+        return;
+      }
+
+      const copyBtn = e.target.closest('[data-copy-pack]');
+      if (copyBtn) {
+        await handleCopyField(Number(copyBtn.dataset.copyPack), copyBtn.dataset.copyField, copyBtn);
+        return;
+      }
+
+      const topicBtn = e.target.closest('[data-topic]');
+      if (topicBtn) {
+        const pack = NORMALIZED_PACKS[Number(topicBtn.dataset.pack)];
+        const topic = topicBtn.dataset.topic;
+        if (!pack || !topic) return;
+        const ok = await copyText(`#${topic}`);
+        if (ok) {
+          getPackStepSet(SESSION_USED_TOPICS, pack.storageKey).add(topic);
+          topicBtn.classList.add('is-used');
+          topicBtn.innerHTML = `${ICONS.check}<span>#${escapeHtml(topic)}</span>`;
+          showToast(`已复制话题 #${topic}`);
+        }
+        return;
+      }
+
+      const pubBtn = e.target.closest('[data-toggle-pub]');
+      if (pubBtn) {
+        const pack = NORMALIZED_PACKS[Number(pubBtn.dataset.togglePub)];
+        if (!pack) return;
+        if (publishedSet.has(pack.storageKey)) {
+          publishedSet.delete(pack.storageKey);
+          showToast(`已取消「${pack.cover_text}」的已发布标记`);
+        } else {
+          publishedSet.add(pack.storageKey);
+          showToast(`已将「${pack.cover_text}」标记为已发布`);
+        }
+        savePublishedSet();
+        renderFilterTabs();
+        renderCards();
+      }
+    });
+  }
+
+  /* Boot */
+  initTheme();
+  if (detectInAppWebView()) {
+    els.webviewAlert.hidden = false;
+  }
+  renderBatchBar();
+  renderFilterTabs();
+  renderCards();
+  initLightboxEvents();
+  initInteractions();
+  preloadAll();
+})();
+
+  </script>
+</body>
+</html>
